@@ -11,6 +11,7 @@ const PRICES = {
   mascotte: 40,
 };
 
+const ACCOMPAGNATEURS_INCLUS_PAR_EQUIPE = 2;
 const EARLY_BIRD_DEADLINE = '11/12/2026';
 const VALIDITY_DAYS = 30;
 
@@ -48,6 +49,7 @@ export function GenerateurDevis() {
   const [nomClub, setNomClub] = useState('');
   const [emailClub, setEmailClub] = useState('');
   const [adresseClub, setAdresseClub] = useState('');
+  const [nbEquipes, setNbEquipes] = useState('');
   const [nbAllstar, setNbAllstar] = useState('');
   const [nbPrep, setNbPrep] = useState('');
   const [nbDemo, setNbDemo] = useState('');
@@ -63,12 +65,17 @@ export function GenerateurDevis() {
       { label: 'Athlète — division All Star', qty: toNumber(nbAllstar), pu: PRICES.allstar },
       { label: 'Athlète — division Prep / Universitaire', qty: toNumber(nbPrep), pu: PRICES.prep },
       { label: 'Athlète — division Démo', qty: toNumber(nbDemo), pu: PRICES.demo },
+      {
+        label: `Accompagnateur inclus dans l'inscription (${ACCOMPAGNATEURS_INCLUS_PAR_EQUIPE} par équipe × ${toNumber(nbEquipes)} équipe${toNumber(nbEquipes) > 1 ? 's' : ''})`,
+        qty: toNumber(nbEquipes) * ACCOMPAGNATEURS_INCLUS_PAR_EQUIPE,
+        pu: 0,
+      },
       { label: 'Accompagnateur supplémentaire', qty: toNumber(nbAccompagnateurs), pu: PRICES.accompagnateur },
       { label: 'Photographe', qty: toNumber(nbPhotographe), pu: PRICES.photographe },
       { label: 'Mascotte', qty: toNumber(nbMascotte), pu: PRICES.mascotte },
     ];
     return items.filter((item) => item.qty > 0);
-  }, [nbAllstar, nbPrep, nbDemo, nbAccompagnateurs, nbPhotographe, nbMascotte]);
+  }, [nbEquipes, nbAllstar, nbPrep, nbDemo, nbAccompagnateurs, nbPhotographe, nbMascotte]);
 
   const total = useMemo(
     () => round2(lineItems.reduce((sum, item) => sum + item.qty * item.pu, 0)),
@@ -224,6 +231,7 @@ export function GenerateurDevis() {
         @media print {
           header, footer, .no-print { display: none !important; }
           body { background: #fff; }
+          .devis-doc, .devis-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .devis-page-shell { min-height: 0 !important; padding: 0 !important; background: #fff !important; }
           .devis-doc .page { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
         }
@@ -293,6 +301,12 @@ export function GenerateurDevis() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <NumberField
+              label="Nombre d'équipes"
+              priceLabel={`${ACCOMPAGNATEURS_INCLUS_PAR_EQUIPE} accompagnateurs inclus / équipe`}
+              value={nbEquipes}
+              onChange={setNbEquipes}
+            />
             <NumberField
               label="Athlètes All Star"
               priceLabel={`${currency.format(PRICES.allstar)} / athlète`}
