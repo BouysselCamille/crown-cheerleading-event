@@ -12,6 +12,9 @@ export function Admin() {
           <Button href="/admin-da7c27dc/generateur-devis" variant="outline">
             Générateur de devis
           </Button>
+          <Button href="/admin-da7c27dc/email-template" variant="outline">
+            Créer un email depuis un template
+          </Button>
         </div>
       </div>
     </div>
