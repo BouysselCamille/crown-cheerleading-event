@@ -1,20 +1,21 @@
 const fr = {
   nav: {
     links: [
-      { label: 'La compétition', href: '#about' },
-      // { label: 'Galerie', href: '#gallery' },
-      { label: 'Programme', href: '#schedule' },
-      { label: 'Tarifs', href: '#tarifs' },
-      { label: 'Inscription', href: '#inscription' },
-      { label: "Plan d'accès", href: '#acces' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'La compétition', href: '/#about' },
+      // { label: 'Galerie', href: '/#gallery' },
+      { label: 'Programme', href: '/#schedule' },
+      { label: 'Tarifs', href: '/#tarifs' },
+      { label: 'Inscription', href: '/#inscription' },
+      { label: "Plan d'accès", href: '/#acces' },
+      { label: 'Contact', href: '/#contact' },
     ],
     extraLinks: [
-      { label: 'Récompenses', href: '#awards' },
-      { label: 'Partenaires', href: '#sponsors' },
-      { label: 'FAQ', href: '#faq' },
+      { label: 'Récompenses', href: '/#awards' },
+      { label: 'Partenaires', href: '/#sponsors' },
+      { label: 'FAQ', href: '/#faq' },
     ],
     tickets: 'Billetterie',
+    shop: 'Boutique',
   },
 
   hero: {

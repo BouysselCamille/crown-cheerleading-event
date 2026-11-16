@@ -1,20 +1,21 @@
 const en = {
   nav: {
     links: [
-      { label: 'The Competition', href: '#about' },
-      // { label: 'Gallery', href: '#gallery' },
-      { label: 'Schedule', href: '#schedule' },
-      { label: 'Pricing', href: '#tarifs' },
-      { label: 'Registration', href: '#inscription' },
-      { label: 'Getting here', href: '#acces' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'The Competition', href: '/#about' },
+      // { label: 'Gallery', href: '/#gallery' },
+      { label: 'Schedule', href: '/#schedule' },
+      { label: 'Pricing', href: '/#tarifs' },
+      { label: 'Registration', href: '/#inscription' },
+      { label: 'Getting here', href: '/#acces' },
+      { label: 'Contact', href: '/#contact' },
     ],
     extraLinks: [
-      { label: 'Awards', href: '#awards' },
-      { label: 'Partners', href: '#sponsors' },
-      { label: 'FAQ', href: '#faq' },
+      { label: 'Awards', href: '/#awards' },
+      { label: 'Partners', href: '/#sponsors' },
+      { label: 'FAQ', href: '/#faq' },
     ],
     tickets: 'Tickets',
+    shop: 'Shop',
   },
 
   hero: {

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Hero } from '../components/sections/Hero';
 import { About } from '../components/sections/About';
 import { Divisions } from '../components/sections/Divisions';
@@ -11,6 +12,15 @@ import { Recompenses } from '../components/sections/Recompenses';
 import { PlanAcces } from '../components/sections/PlanAcces';
 import { Contact } from '../components/sections/Contact';
 export function Home() {
+  // Arriving from another page (/#tarifs): the anchor didn't exist yet when the browser looked for it.
+  useEffect(() => {
+    if (!location.hash) return;
+    const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    if (document.readyState === 'complete') { go(); return; }
+    window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, []);
+
   return (
     <>
       <Hero />

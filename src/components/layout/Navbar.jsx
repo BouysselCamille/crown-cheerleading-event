@@ -20,7 +20,7 @@ export function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3">
+        <a href="/#hero" className="flex items-center gap-3">
           <img src="/logo.png" className="w-30 h-20"/>
         </a>
 
@@ -40,7 +40,10 @@ export function Navbar() {
 
         {/* CTA + Lang selector */}
         <div className="hidden lg:flex items-center gap-3">
-          <Button href="#tickets" variant="primary" className="text-xs px-6 py-3">
+          <Button href="/boutique" variant="outline" className="text-xs px-6 py-3">
+            {t.nav.shop}
+          </Button>
+          <Button href="/#tickets" variant="primary" className="text-xs px-6 py-3">
             {t.nav.tickets}
           </Button>
           <div className="flex items-center gap-1 ml-1">
@@ -89,7 +92,12 @@ export function Navbar() {
               </li>
             ))}
             <li className="px-6 pt-3">
-              <Button href="#tickets" variant="primary" className="w-full text-xs py-3">
+              <Button href="/boutique" variant="outline" className="w-full text-xs py-3">
+                {t.nav.shop}
+              </Button>
+            </li>
+            <li className="px-6 pt-3">
+              <Button href="/#tickets" variant="primary" className="w-full text-xs py-3">
                 {t.nav.tickets}
               </Button>
             </li>
