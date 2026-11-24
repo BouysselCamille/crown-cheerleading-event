@@ -40,7 +40,7 @@ export function Navbar() {
 
         {/* CTA + Lang selector */}
         <div className="hidden lg:flex items-center gap-3">
-          <Button href="/boutique" variant="outline" className="text-xs px-6 py-3">
+          <Button href="https://crown-cheerleading-events.assoconnect.com/" target="_blank" rel="noopener noreferrer" variant="outline" className="text-xs px-6 py-3">
             {t.nav.shop}
           </Button>
           <Button href="/#tickets" variant="primary" className="text-xs px-6 py-3">
@@ -92,7 +92,7 @@ export function Navbar() {
               </li>
             ))}
             <li className="px-6 pt-3">
-              <Button href="/boutique" variant="outline" className="w-full text-xs py-3">
+              <Button href="https://crown-cheerleading-events.assoconnect.com/collect/description/766213-t-psoc-2027-tshirt" target="_blank" rel="noopener noreferrer" variant="outline" className="w-full text-xs py-3">
                 {t.nav.shop}
               </Button>
             </li>
