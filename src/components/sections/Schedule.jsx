@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { SectionTitle } from '../ui/SectionTitle';
 import { useTranslation } from '../../i18n/index.jsx';
+import { BLOCK_DIVISIONS } from '../../constants/competitionData';
 
 export function Schedule() {
   const { t } = useTranslation();
@@ -57,6 +58,11 @@ export function Schedule() {
                   {/* Time — mobile only */}
                   <span className="block md:hidden text-gold font-display font-black text-sm mb-1">{item.time}</span>
                   <p className="text-white font-display font-semibold text-base leading-snug">{item.label}</p>
+                  {item.block !== undefined && (
+                    <ul className="mt-2 text-white/70 text-sm leading-relaxed">
+                      {BLOCK_DIVISIONS[item.block].map((d) => <li key={d}>{d}</li>)}
+                    </ul>
+                  )}
                 </div>
               </motion.div>
             ))}
